@@ -1,0 +1,25 @@
+bool isValid(char* s) {
+    char stack[10000];
+    int top = -1;
+
+    char map[128] = {0};
+    map['('] = ')';
+    map['{'] = '}';
+    map['['] = ']';
+
+    for(int i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+
+        if(map[c]) {
+            stack[++top] = c;
+        }
+        else {
+            if(top == -1 || map[stack[top]] != c)
+                return false;
+
+            top--;
+        }
+    }
+
+    return top == -1;
+}
