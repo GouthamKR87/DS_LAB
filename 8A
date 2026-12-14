@@ -1,0 +1,157 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left;
+    struct node *right;
+};
+
+struct node *root = NULL;
+
+// CREATE / INSERT NODE
+struct node *insert(struct node *root, int item)
+{
+    if (root == NULL)
+    {
+        struct node *newnode;
+
+        newnode = (struct node *)malloc(sizeof(struct node));
+
+        newnode->data = item;
+        newnode->left = NULL;
+        newnode->right = NULL;
+
+        return newnode;
+    }
+
+    if (item < root->data)
+    {
+        root->left = insert(root->left, item);
+    }
+    else if (item > root->data)
+    {
+        root->right = insert(root->right, item);
+    }
+
+    return root;
+}
+
+// INORDER TRAVERSAL
+void inorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+// PREORDER TRAVERSAL
+void preorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+// POSTORDER TRAVERSAL
+void postorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+// DISPLAY
+void display(struct node *root, int level)
+{
+    int i;
+
+    if (root != NULL)
+    {
+        display(root->right, level + 1);
+
+        for (i = 0; i < level; i++)
+            printf("    ");
+
+        printf("%d\n", root->data);
+
+        display(root->left, level + 1);
+    }
+}
+
+// MAIN FUNCTION
+int main()
+{
+    int choice, item, n, i;
+
+    while (1)
+    {
+        printf("\n--- BINARY SEARCH TREE ---\n");
+        printf("1. Create BST\n");
+        printf("2. Inorder Traversal\n");
+        printf("3. Preorder Traversal\n");
+        printf("4. Postorder Traversal\n");
+        printf("5. Display Tree\n");
+        printf("6. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter number of nodes: ");
+                scanf("%d", &n);
+
+                for (i = 0; i < n; i++)
+                {
+                    printf("Enter element: ");
+                    scanf("%d", &item);
+
+                    root = insert(root, item);
+                }
+                break;
+
+            case 2:
+                printf("Inorder: ");
+                inorder(root);
+                printf("\n");
+                break;
+
+            case 3:
+                printf("Preorder: ");
+                preorder(root);
+                printf("\n");
+                break;
+
+            case 4:
+                printf("Postorder: ");
+                postorder(root);
+                printf("\n");
+                break;
+
+            case 5:
+                printf("Binary Search Tree:\n");
+                display(root, 0);
+                break;
+
+            case 6:
+                return 0;
+
+            default:
+                printf("Invalid Choice\n");
+        }
+    }
+
+    return 0;
+}
