@@ -1,0 +1,33 @@
+class Solution {
+public:
+    Node* flatten(Node* head) {
+        Node* curr = head;
+
+        while (curr != nullptr) {
+
+            if (curr->child != nullptr) {
+
+                Node* tail = curr->child;
+
+                while (tail->next != nullptr) {
+                    tail = tail->next;
+                }
+
+                tail->next = curr->next;
+
+                if (curr->next != nullptr) {
+                    curr->next->prev = tail;
+                }
+
+                curr->next = curr->child;
+                curr->child->prev = curr;
+
+                curr->child = nullptr;
+            }
+
+            curr = curr->next;
+        }
+
+        return head;
+    }
+};
